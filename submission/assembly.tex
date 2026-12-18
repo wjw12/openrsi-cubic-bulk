@@ -1,0 +1,55 @@
+\section{From separated offsets to a bulk coefficient}
+
+All estimates below are uniform in the torus. Constants can depend
+on the fixed $\beta,U$. Take $h>0$ by evenness and put
+$R=\lceil 2000\log(1/h)\rceil$. A local set will mean one of size
+at most a fixed polynomial in $R$. Neighborhoods use graph distance.
+We need three estimates.
+\begin{enumerate}
+\item For a local set $D$, $m=|D|$, and $p=h\ind_D$,
+\begin{equation}\label{eq:finite}
+ \Ls(p)=C_\Lambda(D)h^3+O_g(h^5(1+m)^{10}).
+\end{equation}
+The coefficient is defined by a one-dimensional crossing sum
+in Section~\ref{sec:finite}. Write $C_\Lambda=C_\Lambda(\Lambda)$.
+\item If $u,v$ differ at only one site, with all offsets bounded by
+$h$ in magnitude, then
+\begin{equation}\label{eq:site}
+ |\Ls(u)-\Ls(v)|\le C_g h^3(1+R)^8 .
+\end{equation}
+\item If $p=h\ind_D$ for local $D$ and a background $w$ has
+$\|w\|_\infty\le h$ and support at distance at least $4R$ from $D$,
+then
+\begin{equation}\label{eq:add}
+ \Ls(w+p)=\Ls(w)+\Ls(p)+O(h^5).
+\end{equation}
+The background may have extensive support.
+\end{enumerate}
+
+Here is a dyadic argument avoiding any need to compare different
+finite-volume zero surfaces. Use a common partition for $t=h,h/2$,
+taking $R$ at the smaller offset and $b=\lceil(1+R)^{12}\rceil$.
+Increasing $R$ this way preserves the estimates, by their proofs.
+If $L<2(b+4R)$ use the entire torus as one set. Otherwise, partition
+each periodic coordinate into $\lfloor L/(b+4R)\rfloor$ intervals
+of lengths differing by at most one. Reserve the last $4R$ sites
+of each interval. Products of the remaining intervals are rectangles
+$D$ with sides between $b$ and $3b$, separated by at least $4R$.
+The reserved strips occupy fraction $O(R/b)$.
+
+Remove their offsets one site at a time by \eqref{eq:site}.
+Sum the remaining losses one rectangle at a time by \eqref{eq:add},
+and apply \eqref{eq:finite} to each. For both values of $t$,
+\[
+ \frac{\Ls(t)}{nt^3}
+ =\frac1n\sum_D C_\Lambda(D)
+ + O_g\left((1+R)^9/b+h^2(1+b)^{20}\right).
+\]
+This also holds for the single-set case. The common leading term
+cancels on subtraction. Summing the $O_g((1+R)^{-3})$ differences
+at $h/2^j$ gives a uniform $O_g((1+\log(1/h))^{-2})$ error from
+the limiting value at each fixed volume, which by
+\eqref{eq:finite} is $C_\Lambda/n$. The fixed-offset pressure limit
+in Section~\ref{sec:walks} now proves existence and equality of
+the two limits by uniform approximation. Strict positivity will
+follow from a local construction in Section~\ref{sec:positive}.

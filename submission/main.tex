@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ind}{\mathbf1}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\title{A cubic onset of fermion sign loss away from half filling\\
+\large The thermodynamic limit of a continuous spin-field expansion}
+\author{Jiewen Wang\\Independent researcher}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the repulsive Hubbard model with nearest-neighbor hopping
+on even square tori. In a grand canonical representation with real
+Gaussian spin fields we prove that the thermodynamic log loss of
+mean sign per site begins with a positive multiple of the cube of
+the absolute chemical offset from half filling. Our bounds hold at
+high temperature. The coefficient is the limit of finite-volume
+densities of determinant crossings weighted by their squared slopes.
+The estimate is uniform in volume, so an offset proportional to
+the inverse cube root of the number of sites gives a nontrivial
+limiting mean sign. The proof localizes the absolute value of a
+product of traces even when the mean sign of the exterior is tiny.
+The coefficient is not evaluated, and the result does not determine
+a simulation cost or the behavior on a discrete time mesh.
+\end{abstract}
+
+\paragraph{Physics Commons PC-90238.}
+We give a partial solution to the question in \cite{proposal}.
+The finite-volume result there and the independent contribution of
+Zhang and Cui \cite{external} give two-sided bounds on the per-site
+cubic coefficients for $0<\beta<0.3$. They also prove a positive
+lower limit of the loss per site at each fixed nonzero offset when
+$\beta\le 1/60$. We use a related local exchange and barrier in
+Section~\ref{sec:positive}. The new step is a volume-uniform
+comparison between the finite-volume coefficient and the loss at a
+small offset. It yields the requested iterated limit in the ranges
+of Theorem~\ref{thm:bulk}. The proof below is self-contained.
+
+\section{The question and the order of limits}
+
+A determinant may change sign when a negative real eigenvalue of an
+imaginary-time propagator crosses a threshold \cite{iazzi}. On a
+bipartite lattice at half filling, the two spin traces of the
+real spin-field expansion have the same zeros and their product is
+nonnegative. A small change of chemical potential separates those
+zeros. Near an isolated simple zero there is a negative interval
+of width proportional to the offset and depth proportional to its
+square. This gives a cubic contribution to the lost sign.
+At large volume many such changes can cancel each other.
+We ask whether the same power describes the log of the mean sign
+per site when the volume is taken to infinity first.
+
+Take hopping $-1$ on nearest-neighbor bonds of the square torus
+$\Lambda$ of even side $L\ge4$, with $n=L^2$ sites. Write $k$ for
+the hopping matrix, $K$ for its second quantization including both
+spins, $N$ for particle number and $S_i=n_{i\uparrow}-n_{i\downarrow}$.
+Fix inverse temperature $\beta>0$, onsite repulsion $U>0$ and
+$g=\beta U$. Put $h=\beta(\mu-U/2)$. We use the centered grand trace
+\[
+ Z(h)=\operatorname{Tr}\exp\left[-\beta
+ \left(K-\frac U2\sum_i S_i^2\right)+h(N-n)\right].
+\]
+The scalar relative to the conventional Hubbard partition function
+is $e^{-nh}$ and cancels in the mean sign.
+
+Let $x_i$ be independent Brownian paths on $[0,\beta]$ starting at
+zero, of variance rate $U$. With $D(t)=\operatorname{diag}(e^{x_i(t)})$,
+solve $Y'=-D^{-1}kDY$, $Y(0)=I$. Define
+\[
+ F(x)=e^{-\sum_i x_i(\beta)/2}\det(I+D(\beta)Y(\beta)),\quad
+ F_u=F\big(x+(t/\beta)u\big).
+\]
+For $u$ a real site vector write
+\[
+ W_u=F_u F_{-u},\quad Z(u)=\E W_u,\quad M(u)=\E|W_u|,
+ \qquad \Ls(u)=\log\frac{M(u)}{Z(u)} .
+\]
+Scalars denote uniform vectors. Such a ramp commutes with the
+hopping and multiplies the terminal one-body matrix by $e^h$.
+Thus $F_h$ is exactly the centered determinant of PC-90238,
+$\ell_L(h)=\Ls(h)/n$, and the mean sign under absolute sampling is
+$\exp[-\Ls(h)]$. To see the trace identity, conjugate the down spin
+by the bipartite particle--hole transformation. This preserves
+hopping, reverses centered occupations and gives the two centered
+traces above. Restoring the diagonal gauge in the two-spin evolution
+before conjugation gives noise operators $S_i$ and It\^o correction
+$U\sum_i S_i^2/2$. Taking expectation gives $Z(h)$ as displayed.
+Equivalently average the occupation paths between consecutive hops
+using the Gaussian moment formula. The site-dependent offsets below
+are comparison parameters.
+
+\begin{theorem}\label{thm:bulk}
+Assume either $0<\beta\le .007$, or $0<\beta\le .04$ and $g\le .30$.
+For $|h|\le .001$ the limit $\ell(h)=\lim_{L\to\infty}\Ls(h)/n$
+exists along even tori. There are $C_\Lambda$ and $0<c<\infty$ such that
+\[
+ \lim_{h\to0,\ h\ne0}
+ \sup_L\left|\frac{\Ls(h)}{n|h|^3}-\frac{C_\Lambda}{n}\right|=0,
+ \qquad
+ \lim_{L\to\infty}\frac{C_\Lambda}{n}
+ =\lim_{h\to0,\ h\ne0}\frac{\ell(h)}{|h|^3}=c .
+\]
+Thus at $h=b n^{-1/3}$ the mean sign tends to $e^{-c|b|^3}$ for any
+fixed $b\in\R$.
+\end{theorem}
+
+The restrictions arise from counting closed walks. At $U=6$ the
+second interval reaches $\beta=.04$. The theorem gives no useful
+numerical onset volume there. Different field laws can change the
+observed sign substantially \cite{karakuzu}. With finitely many
+binary histories and no zero at half filling, continuity even forces
+an interval of exactly unit mean sign in finite volume. We use
+continuous fields and take no joint time-step limit.
+
+Our argument expands in bonds as in high-temperature expansions
+\cite{nguyen} and swaps trace labels on disconnected components,
+a device also used for thermal locality \cite{adhikari}.
+Two features complicate the present application. The absolute value
+is taken before the exterior field average, and relative errors must
+be controlled without dividing by the mean sign of the exterior.
+We first present the assembly to identify precisely what the local
+estimates need to accomplish.
+
+\input{assembly}
+\input{walks}
+\input{crossing}
+\input{erasure}
+\input{separation}
+\input{positive}
+\begin{thebibliography}{9}
+\bibitem{proposal} J. Wang,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2382}{Physics Commons PC-90238, proposal \#2382},
+\href{https://github.com/wjw12/openrsi-cubic/tree/34c139d4321dc1d8779c57f7dcebbba1ff0f95df}{finite-volume proof and bounds}.
+\bibitem{external} X. Zhang and Z. Cui,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2527}{Physics Commons \#2527},
+\href{https://github.com/DelicateNorman/pc-90238/blob/23ffbc725f83fe3d9206243f707e137c7872cbfa/submission/proof.md}{Proof}, Sections 2--5.
+\bibitem{iazzi} M. Iazzi, A. A. Soluyanov and M. Troyer,
+\href{https://arxiv.org/abs/1410.8535}{arXiv:1410.8535},
+Eqs.~(6)--(8).
+\bibitem{karakuzu} S. Karakuzu, B. Cohen-Stead, C. D. Batista,
+S. Johnston and K. Barros,
+\href{https://arxiv.org/abs/2211.05074}{arXiv:2211.05074},
+Fig.~2 and Eq.~(44).
+\bibitem{nguyen} T. X. Nguyen and R. Fern\'andez,
+\href{https://arxiv.org/abs/2307.10742}{arXiv:2307.10742}, Sec.~3.
+\bibitem{adhikari} A. Adhikari, J. Henheik, M. Lemm and T. Wessel,
+\href{https://arxiv.org/abs/2508.15907}{arXiv:2508.15907},
+Secs.~3.1 and 3.3.
+\end{thebibliography}
+\end{document}

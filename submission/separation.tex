@@ -1,0 +1,81 @@
+\section{Adding a separated offset}\label{sec:separate}
+
+Let $D,p,w$ be as in \eqref{eq:add}, $u=w+p$, and take $B,A$ to
+be the neighborhoods of $D$ of radii $R,2R$ respectively.
+Set $T=\bar A$ and $\sigma=\operatorname{sign}K_{w,T}$, with
+either unit sign at zero. The wedge estimate \eqref{eq:wedge} on
+$A$ gives
+\begin{equation}\label{eq:sigma}
+ \E\sigma W_w=(1+O(h^{20}))M(w) .
+\end{equation}
+Use $x$ for fields on $B$ and $y$ for fields on $\bar B$.
+The main claim is that the same exterior sign suffices in
+\begin{equation}\label{eq:move}
+ M(u)=\E_x|\E_y\sigma W_u|+O(h^5)M(w).
+\end{equation}
+
+Take $f=F_w$, $q=F_{-w}$, absorbing the square root endpoint
+density only on $D$ and using Lebesgue integration there.
+For fixed fields on $T$ let $a_0,b_0$ be the $L^2(A)$ norms of
+$f,q$ and $c=\langle f,q\rangle_A=K_{w,T}$. If $a_0 b_0>0$, set
+$\psi=\sqrt{b_0/a_0}\, f$. Then
+\[
+ a_0^2\|q-\sigma(b_0/a_0) f\|_{2,A}^2
+   =2a_0 b_0(a_0 b_0-|c|).
+\]
+Otherwise set $\psi=0$. For arbitrary choices of translations
+$\alpha,\delta\in\{+,-\}$ by $\pm p$,
+\begin{equation}\label{eq:replace}
+ \int |f_\alpha q_\delta-\sigma\psi_\alpha\psi_\delta|
+   \le O(h^{10}) M(w),\qquad
+ \int|\psi_\alpha\psi_\delta|\le N_A(w).
+\end{equation}
+Indeed translating either argument preserves its norm at fixed
+$T$. Cauchy--Schwarz in $A$ followed by Cauchy--Schwarz on $T$
+bounds the first error by
+$\sqrt{2 N_A(w)\E_T(a_0 b_0-|c|)}$.
+Use \eqref{eq:wedge}. Zero conditional norms cause no error.
+In particular $\int\psi^2=N_A(w)$.
+
+Consider $V_f V_q$ from \eqref{eq:four} for the weighted translates.
+At the common argument $x$ each term carries the square of the
+endpoint density on $D$ times $e^{-\|p\|^2/g}$. Thus taking
+the square root in $\Q$ restores one copy of the density and
+\eqref{eq:four} holds in the new integration convention.
+Each term is a product of a function of $(x,y)$ and one of
+$(x,y')$. Replace each factor as in \eqref{eq:replace}. Since
+\[
+ \Q\big(H(x,y)J(x,y')\big)\le \sqrt{\|H\|_1\|J\|_1},
+\]
+the cost is $O(h^5) M(w)$. The resulting expression inside
+$\Q$ is $\sigma(y)\sigma(y') V_\psi^2$. Hence
+\[
+ \int_x\|V_\psi\|_{2,y,y'}\le O(h^5) M(w).
+\]
+At fixed $x$ the difference between $\int_y|\psi_+\psi_-|$
+and $|\int_y\psi_+\psi_-|$ is at most this wedge norm divided by
+$\sqrt2$ before the $x$ integration. Apply \eqref{eq:replace}
+again with opposite translates. The weighted product is
+$\phi_D(x)e^{-\|p\|^2/(2g)} W_u$, where $\phi_D$ denotes the
+joint endpoint density on $D$. Divide both sides by the common
+factor $e^{-\|p\|^2/(2g)}$ to recover the original expectation.
+Its reciprocal stays bounded since $h^2|D|\to0$. This proves \eqref{eq:move}.
+With $w=0$ and $\sigma=1$ we also obtain
+\[
+ \|K_{p,B}\|_1=M(p)+O(h^5)Z(0).
+\]
+
+Finally let $m_\sigma=\E_T\sigma K_{u,T}$. By
+\eqref{eq:background} and \eqref{eq:sigma},
+\[
+ \frac{m_\sigma}{Z(u)}=(1+O(h^{20}))\frac{M(w)}{Z(w)} .
+\]
+In particular $m_\sigma>0$. In \eqref{eq:both} take $v=p$,
+multiply by $\sigma$, integrate over $T$ and take the norm over
+$B$. By \eqref{eq:move} and the estimate for $K_{p,B}$,
+\[
+ M(u)=m_\sigma M(p)/Z(p)+O(h^5) M(w).
+\]
+Here $M(p)/Z(p)=O(1)$, $Z(0)/Z(p)=O(1)$ and $M(u)\asymp M(w)$
+by \eqref{eq:der} since $h|D|\to0$. Taking logarithms proves
+\eqref{eq:add} even when the exterior mean sign is exponentially small.

@@ -1,0 +1,238 @@
+\section{Local norms and hopping estimates}\label{sec:walks}
+
+Use arbitrary induced subgraphs and shifts $u,v$ of sup norm at most
+$a=.001$. Put $z=2(1+e^{g/2})$ and use a second argument to denote
+independent choices of ramps on the same field:
+\[
+ Z(u,v)=\E F_u F_v,\quad M(u,v)=\E|F_u F_v|,\quad
+ N_A(u,v)=\E_{\bar A}\big[\|F_u\|_{2,A}\|F_v\|_{2,A}\big].
+\]
+Subscripts on a norm or expectation list the fields integrated.
+The one-argument convention is $v=-u$. In $N_A$ the two inner
+norms use independent fields on $A$ and common ones outside.
+This is the $L^1$ norm outside of the $L^2$ norm of the tensor
+product inside. All three functionals multiply on disjoint graphs.
+In particular $M=N_\varnothing$.
+A singleton in the common field has signed and absolute mass
+\[
+ 2e^{g/2}\cosh((u_i+v_i)/2)+2\cosh((u_i-v_i)/2)\ge z .
+\]
+In the independent fields use the geometric mean of the two
+diagonal expressions.
+
+\subsection{Closed hopping words}
+
+Expand each trace in time-ordered hops. Between hops the factor
+is the exponential of the increments of the field plus ramp
+multiplied by the centered occupation, $\pm 1/2$ per site. This
+follows by iterating the diagonal gauge equation on exterior
+powers. For finitely many sites the expansion is absolutely
+integrable in the two-copy norms by the Gaussian moment formula
+and time-simplex factorials. A term factors over connected components
+of the union of used bonds. Order the sites by component in each
+trace. Hops are even within their component and summing all
+interleavings restores independent time integrals.
+
+A hop along an undirected bond annihilates equal endpoint bits and
+otherwise flips both, with a fermion sign. Every closed trace uses
+each vertex an even number of times as a hop endpoint. Consider
+a connected union on $s=d+1\ge2$ sites with $m$ hops in $p$ traces.
+It admits an Euler tour starting at any prescribed vertex, hence
+$m\ge s$ and there are at most $4^m$ rooted uncolored edge multisets.
+For $m=2$ use four. Label each occurrence by its trace. The labels
+off a spanning tree of the multiset determine those on the tree,
+since removing leaves fixes the remaining color by evenness.
+There are at most $p^{m-d}$ choices. For a fixed labeled multiset
+the total simplex volume of all orders is
+$\beta^m/\prod_{e,j}m_{e,j}!$, with $m_{e,j}$ the multiplicities
+by edge and label.
+
+For one trace with $c$ components, including isolated vertices,
+a given ordering has at most $2^c$ possible initial occupations.
+Indeed every used bond imposes a parity constraint since the
+preceding flips are determined. On a component of size $j$ the
+two possible histories are complements. At zero ramp the squared
+Gaussian norm of their unsigned sum is at most $2(1+e^{jg/2})$.
+Dividing by $z^j$ gives at most $2^{1-j}$. Thus the full one-trace
+$L^2$ norm at fixed times is at most
+\[
+ e^{as/2}z^{s/2}2^{-(s-c)/2}.
+\]
+Dropping paths or inserting multipliers of modulus at most one
+does not increase this bound. The ranks $s-c$ summed over traces
+total at least $d$. Cauchy--Schwarz bounds a pair in any of the
+mixed norms by the product of the individual full norms.
+
+\subsection{Deletion and derivatives}
+
+For $J=Z,M,N_A$ we have $J_G>0$ and
+\begin{equation}\label{eq:delete}
+ J_{G-S}\le (.95z)^{-|S|}J_G .
+\end{equation}
+Indeed isolate the component at a single vertex of $G$.
+Its singleton contribution is at least $z J_{G-i}$. Charge the
+$d$ additional deletions on the other components by induction.
+Use the reverse triangle inequality in the two norms, and retain
+the signed integral on the untouched remainder for $Z$.
+With $r=8\beta$ and $c_0=e^a/(2\sqrt2\cdot .95)$, the relative
+error is bounded by
+\[
+ e^a\left(
+ \sum_{d\ge1}\sum_{m\ge d+1} r^m c_0^d
+ -\tfrac34 r^2 c_0\right)
+ = e^a\left(\frac{r^2 c_0}{(1-r)(1-rc_0)}-\tfrac34r^2c_0\right)
+ < .036 .
+\]
+The subtraction uses the count for double edges. The maximum is
+at $r=.32$. This proves the induction. It bounds the logarithmic
+cost of each deleted vertex in both directions, since the singleton
+also has a uniform upper bound. At fixed uniform offset tile the
+torus by identical open squares of side $b$, deleting one row and
+column per period $b+1$ and the remaining partial strips.
+Multiplicativity bounds the difference between the limsup and liminf
+of each log mass per site by $O(1/b)$. This proves existence of the
+claimed pressures.
+
+For any fixed lists of $j,k$ site-ramp derivatives, respectively,
+\begin{equation}\label{eq:der}
+ \E_{\bar A}\|\partial^j F_u\|_{2,A}\|\partial^k F_v\|_{2,A}
+ \le C_{j,k} N_A(u,v).
+\end{equation}
+Expose the components meeting the specified sites, starting at
+the first unexposed site each time. There are at most $j+k$
+exposures. A derivative multiplies a path by a time-averaged
+centered occupation. The preceding count with one extra deletion
+per exposed component is summable, and singletons are bounded too.
+The same argument bounds derivatives of $Z$ relative to $Z$.
+Consequently the logarithms of all three masses change by at
+most a constant times the $\ell^1$ change in the shifts. Integrate
+norm differences along a segment, without differentiating an
+absolute value at a zero.
+
+\subsection{Estimates between separated sets}\label{sec:swaps}
+
+All shifts now have magnitude at most $h$ at each site.
+We give the estimates and the precise copy exchanges used to
+obtain them. In each exchange call a component meeting both
+separated sets a bridge. The two expressions cancel in the absence
+of bridges by swapping labels on components meeting the first set.
+If field arguments are integrated independently one may rename
+them there too.
+
+To bound the contribution with at least one bridge, mark a nonempty
+family of disjoint bridge components and sum unrestricted configurations
+on the complement. Use inclusion--exclusion on these marks. A word
+with $j$ bridges gets coefficient
+$\sum_{k=1}^j(-1)^{k+1}\binom jk=1$. A summed bound $b$ on one
+marked component, including the deletions, costs at most $e^b-1$
+for all such families. This uses only subadditivity and multiplication
+on disjoint variables. The first set is always local and each marked
+component has $d\ge R$. Thus even with all possible roots in the
+first set, any tail bounded by $O(.971^d)$ costs $O(h^{20})$.
+
+\paragraph{Two traces.}
+For a local $A$ with $\dist(A,\supp(u-v))\ge R$,
+\begin{equation}\label{eq:wedge}
+ \E_{\bar A}\|F_u\wedge F_v\|_{2,A\times A}
+ \le O(h^{20}) N_A(u,v),
+ \qquad (f\wedge q)(x,x')=f(x)q(x')-q(x)f(x').
+\end{equation}
+Swap the trace labels on the components meeting $A$, where the
+fields can differ. On the complement of marked components the
+mixed norm is the original $N$ on the remaining sites. Apply the
+two-trace deletion count. Since
+$\|f\|_2\|q\|_2-|\langle f,q\rangle|\le\|f\wedge q\|_2/\sqrt2$,
+this gives $M\le N_A\le(1+O(h^{20}))M$. For arbitrary shifts
+bounded by $h$, first clear both in the $R$-neighborhood of $A$,
+then restore them by \eqref{eq:der}. This neighborhood still has
+size polynomial in $R$. Hence for small $h$,
+\begin{equation}\label{eq:mixed}
+ N_A(u,v)\le 2 M(u,v).
+\end{equation}
+
+\paragraph{Two independent pairs.}
+Write $K_{u,T}=\E_{\bar T} W_u$. If $u,v$ agree off a local set
+$D$ and $\dist(D,T)\ge R$, then
+\begin{equation}\label{eq:background}
+ \|K_{u,T} Z(v)-K_{v,T} Z(u)\|_{1,T}
+ \le O(h^{20})[M(u)Z(v)+M(v)Z(u)] .
+\end{equation}
+Swap pairs on components meeting $D$, where the fields are
+integrated. For a second estimate let the changed set have arbitrary
+size. Require instead that $B$ be local and
+$\dist(B,T\cup\supp(u-v))\ge R$. Then
+\begin{equation}\label{eq:both}
+ \|K_{u,B\cup T} Z(v)-K_{u,T} K_{v,B}\|_{1,B\cup T}
+ \le O(h^{20}) M(u)[Z(v)+M(v)] .
+\end{equation}
+Swap the pairs meeting $B$, transferring its retained argument to the
+second pair. No separation of $T$ from the changed set is needed.
+In both estimates keep the signed integral on a completely integrated
+unmarked pair, and bound an unmarked pair with retained variables by
+its absolute mass. The four-trace count after deletions in both
+copies is bounded per root, $d,m$ by
+\[
+ (16\beta)^m4^{-d}(.95)^{-2s} e^{2as} 2^{-d/2}.
+\]
+Since $16\beta\le .64$, it gives the required summable tail.
+
+\paragraph{Four traces sharing interior fields.}
+Let $D\subset B$ with $D$ local and $\dist(D,\bar B)\ge R$.
+Let $p=h\ind_D$, $f=F_w$, $q=F_{-w}$ for $w$ vanishing on $B$.
+Use common fields $x$ on $B$ and independent exterior fields $y,y'$.
+With $f_\pm(x,y)=f(x\pm p,y)$, using ramp translation, set
+\[
+ V_f=f_+(x,y)f_-(x,y')-f_-(x,y)f_+(x,y')
+\]
+and likewise for $q$. We have
+\begin{equation}\label{eq:four}
+ \Q(V_f V_q):=\E_x\sqrt{\E_{y,y'}|V_f V_q|}
+ \le O(h^{20}) M(w) .
+\end{equation}
+Without a bridge from $D$ to $\bar B$, swapping the $f$ labels
+on components meeting $D$ cancels the two terms of $V_f$ while
+leaving the $q$ labels fixed. The functional $\Q$ is subadditive
+and multiplicative on disjoint supports. In each of the four
+terms pair the traces using $y$ and those using $y'$. On the
+unmarked complement Cauchy--Schwarz over $x$ bounds $\Q$ by the
+geometric mean of those pair masses. Their shifts differ from
+$(w,-w)$ by at most $2h|D|$ in total per pair. Equation~\eqref{eq:der}
+thus allows comparison to $M(w)$ at bounded cost. Deletion costs
+$(.95z)^{-s}$ after the square root.
+
+For $\beta\le .007$, group first by pair labels, with at most
+$2^{m-d}$ choices by evenness. For fixed pair multisets the
+unsigned sums in the pairs factor. Their internal spin labels
+have at most $2^{m-d}$ choices combined since the pair ranks sum
+to at least $d$. Cauchy--Schwarz over $x$ takes the geometric mean
+of the two integrated masses, hence the square root of this
+internal count and the time costs. Summing over pair labels gives
+the bound per root, $d,m$
+\[
+ (4\sqrt\beta)^m 2^{3(m-d)/2} 2^{-d/4} (.95)^{-s} e^{as}.
+\]
+The ratio in $m$ is at most $.947$.
+
+For $\beta\le .04$ and $g\le .30$, use
+$\Q(H)\le\sqrt{\E |H|}$ on the marked component alone.
+Each site's four paths have total absolute field coefficient at most
+two, so the Gaussian cost there is at most $e^{2g}$.
+There are at most $16^s2^{-d}$ initial quadruples. Since
+$z\ge4e^{g/4}$, normalization costs at most $2^{-d}e^{(3g/2+2a)s}$
+apart from the deletion slack and time and multiplicity factors.
+Group all marked terms on a fixed vertex set with the same
+hop count before taking the square root. For a fixed marked family
+the unrestricted sum on its complement factors out of this grouping. The number of
+possible vertex sets at a root is at most
+$\binom{4+3d}{d}\le(3/2)^4(27/4)^d$. Indeed encode a spanning tree
+by occupied child slots in depth-first order, excluding the edge
+to the parent, then evaluate the binomial polynomial at $1/2$.
+By Cauchy--Schwarz over vertex sets and the tour count for their
+total, the bound becomes
+\[
+ \left[(3/2)^4(27/4)^d(16\beta)^m 4^{-d}2^{-d}
+  e^{(3g/2+2a)s}(.95)^{-2s}\right]^{1/2}.
+\]
+After summing in $m\ge d+1$ this is $O(.971^d)$ since
+$.64(27/32)e^{.452}/.95^2<.941$. No fourth moment on the extensive
+unmarked exterior has been taken. This proves \eqref{eq:four}.

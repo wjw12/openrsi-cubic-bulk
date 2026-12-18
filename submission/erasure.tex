@@ -1,0 +1,116 @@
+\section{A local change in an arbitrary background}\label{sec:erase}
+
+We first control the error from integrating over a ball before
+taking the absolute value. Even at small offsets the two trace norms
+conditional on the exterior may differ by an arbitrarily large factor.
+
+\begin{lemma}\label{lem:small}
+Let $V$ be a real Hilbert-valued $H^2$ function on the line and
+$P(t)=\sup_{|s|\le h}\|V'(t+s)\|$, $0<h\le1$.
+On any set $E$ where $\|V(t)\|\le K h P(t)$,
+\[
+ \int_E h^2 P(t)^2\,dt
+ \le C_K h^3(\|V'\|_2^2+\|V''\|_2^2).
+\]
+The same holds along any fixed direction in several variables,
+with derivatives in that direction and integration over all variables.
+\end{lemma}
+\begin{proof}
+Write $J(t)=\int_{-h}^h\|V''(t+s)\|\,ds$. Then
+$P\le\|V'\|+J$ and $\|J\|_2\le2h\|V''\|_2$.
+This suffices where $J\ge\|V'\|$. Else on $E$,
+$\|V\|\le2Kh\|V'\|$. Take $K>0$. Project $V$ onto the ball
+of radius $r(t)=3Kh\|V'(t)\|$ centered at zero and integrate by
+parts against $V'$. At fixed radius the projection is monotone
+and is the identity in the interior. The change of radius costs
+at most $|r'|\|V'\|$ in the derivative paired with $V'$.
+This follows also at the boundary by splitting difference quotients
+into the fixed-radius part and the change of radius. Thus
+\[
+ \int_{\|V\|\le 2Kh\|V'\|}\|V'\|^2
+ \le\int r\|V''\|+|r'|\|V'\|
+ \le 6Kh\|V'\|_2\|V''\|_2 .
+\]
+The projected function is locally absolutely continuous and its norm
+is at most $r$, justifying removal of cutoffs. Slicing proves the
+directional statement.
+\end{proof}
+
+For scalar $V$ the product of its two translates can be negative
+only where $|V(t)|\le hP(t)$ and then has magnitude at most $4h^2 P(t)^2$.
+
+Let $A,B$ be the balls of radii $R,2R$ about one site, $m=|B|$.
+For shifts $|u_i|\le h$ put $w=u\ind_{\bar B}$, $u=w+h d$.
+We claim
+\begin{equation}\label{eq:erase}
+ 0\le M(u)-\|K_{u,\bar A}\|_1
+ \le C_g h^3(1+m)^4 M(u).
+\end{equation}
+Fix all fields outside $B$. Denote the fields on $A$ by $x$ and
+those on $B\setminus A$ by $y$. In the functions $f=F_w$ and
+$q=F_{-w}$ absorb the square root endpoint density on $B$,
+integrating those endpoints against Lebesgue measure, leaving
+the bridges unchanged. Use subscripts $\pm$ for translation by
+$\pm hd$. Opposite translates have the original Gaussian density
+in their product up to the factor $e^{-h^2\|d\|^2/(2g)}$.
+
+Normalize $f$ by dividing by
+\[
+ a_*=\left(\|f\|_{2,x,y}^2+
+  \sum_{\partial}\sum_{j=1}^2\|\partial^j f\|_{2,x,y}^2\right)^{1/2}
+\]
+and similarly $q$ by $b_*$. The two directions are $d$ and its
+restriction to $y$. Zero norms contribute zero. The argument
+of \eqref{eq:sob}, using \eqref{eq:der} with mixed norm $N_B$,
+gives
+\[
+ \E_{\bar B} a_* b_*\le C_g(1+m)^4 N_B(w).
+\]
+Indeed the directional derivatives expand into at most $m^j$
+terms and the direction lengths are at most $\sqrt m$.
+
+Temporarily use $f,q$ for the normalized functions. At fixed $y$
+put $a_\pm=\|f_\pm\|_{2,x}$, $b_\pm=\|q_\pm\|_{2,x}$,
+$e_\pm=\|f_\pm\wedge q_\pm\|_{2,x,x'}$. We bound
+$\Delta(P)=\int_x|P|-|\int_x P|$ for $P=f_+q_-$.
+\begin{itemize}
+\item If $b_+\ge a_+/2$, project $f_+$ onto the span of $q_+$.
+The scalar has modulus at most two. The residual norm is at most
+$\min(a_+,e_+/b_+)\le\sqrt{2e_+}$, interpreted as zero if both
+functions vanish. Hence
+$\Delta(P)\le2\Delta(q_+q_-)+2\sqrt{2e_+} b_-$.
+The first term integrated over $y$ costs $O(h^3)$ by
+$\Delta(H)\le2\int_x[-H]_+$ and Lemma~\ref{lem:small}.
+\item If $a_-\ge b_-/2$ interchange $f,q$ and reverse the signs,
+obtaining the same bound with the roles exchanged.
+\item Otherwise $a_+>2b_+$ and $b_->2a_-$. Then
+$a_++b_-\le2(|a_+-a_-|+|b_+-b_-|)$.
+Translation in $x$ preserves its norm. With
+$V(y)=(f(\cdot,y),q(\cdot,y))$ in the direct sum of two $L^2(x)$
+spaces, take the derivative along the $y$ part of $d$.
+Thus $a_++b_-\le8hP(y)$ in the notation of Lemma~\ref{lem:small},
+and $\|V(y)\|\le C hP(y)$. Apply the lemma to
+$\Delta(f_+q_-)\le a_+ b_-$.
+\end{itemize}
+
+The square root errors integrate over $y$ by Cauchy--Schwarz
+to at most a constant times $(\int_y\|f\wedge q\|_{2,x,x'})^{1/2}$
+by translation. Undo the normalization. After exterior integration
+these errors are bounded by
+\[
+ C\left[\E_{\bar B}(a_* b_*)\,
+ \E_{\bar A}\|F_w\wedge F_{-w}\|_{2,A\times A}\right]^{1/2}.
+\]
+Here the original Gaussian measure has returned. By
+\eqref{eq:wedge} and \eqref{eq:mixed} this is at most
+$C_g(1+m)^2 h^{10} M(w)$. All other errors cost at most
+$C h^3\E_{\bar B}(a_*b_*)$. Restore the scalar density factor
+and use \eqref{eq:der} to compare $M(w)$ and $M(u)$, proving
+\eqref{eq:erase}.
+
+If $u,v$ differ only at the central site, apply
+\eqref{eq:background} with $T=\bar A$ and divide by $Z(u)Z(v)$.
+The two normalized masses are comparable by \eqref{eq:der}.
+Their relative difference after erasure is $O(h^{20})$.
+The two erasure errors in \eqref{eq:erase} and $m=O((1+R)^2)$
+now give \eqref{eq:site}.

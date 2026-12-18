@@ -1,0 +1,79 @@
+\section{Crossings on a finite region}\label{sec:finite}
+
+Write $\phi_v$ for the centered Gaussian density of variance $v$.
+For $m=|D|>0$ split off $y=m^{-1}\sum_{i\in D}x_i(\beta)$
+by subtracting the ramp $(t/\beta)y\ind_D$. The residual field
+$\xi$ is independent of $y$ and $y$ has variance $v=g/m$.
+For fixed residuals put
+\[
+ A(y)=\sqrt{\phi_v(y)}\, F_{y\ind_D}(\xi).
+\]
+This is analytic on the real line by the gauge equation. Its derivatives
+decay at infinity, as follows for example by expanding in hopping
+words, whose dependence on the ramp has exponential type at most
+$m/2$. A slice identically zero contributes zero to all formulas.
+
+We prove \eqref{eq:finite} with
+\begin{equation}\label{eq:coef}
+ C_\Lambda(D)=\frac8{3Z(0)}\E_\xi\sum_{A(r)=0}|A'(r)|^2 .
+\end{equation}
+First, for $0\le j\le4$,
+\begin{equation}\label{eq:sob}
+ \E_\xi\|A^{(j)}\|_2^2\le C_{j,g}(1+m)^{2j}Z(0).
+\end{equation}
+For unweighted derivatives expand the direction into site derivatives
+and use \eqref{eq:der} with all fields inside the two norms at zero
+offset. For derivatives hitting the square root density use Gaussian
+integration by parts. For a unit coordinate $t$ of variance $g$,
+\[
+ \|t f\|_{2,\gamma_g}^2\le
+ 2g\|f\|_{2,\gamma_g}^2+4g^2\|f'\|_{2,\gamma_g}^2 .
+\]
+Apply this iteratively, also to derivatives and products, or first
+use cutoffs and then pass to the limit. The common ramp has Euclidean
+length $\sqrt m$ per unit change in $y$. More generally, absorbing
+the joint square root density in a derivative of order $j$ along $d$
+costs at most a constant times the sum of the unweighted Gaussian
+derivative norms of orders $k\le j$ multiplied by $\|d\|^{j-k}$.
+This proves \eqref{eq:sob}.
+
+Put $V_j=\int|A^{(j)}A^{(j+1)}|$. For intervals containing roots
+and of bounded overlap, the sum of the squared suprema of $|A^{(j)}|$
+is at most a constant times $V_j$, $1\le j\le3$. Indeed choose one
+root per interval and order the distinct roots of any finite subfamily.
+Between consecutive chosen roots of each index class modulo $j$
+there is a zero of $A^{(j)}$ by Rolle's theorem. Integrate variation
+of the square from these zeros or from minus infinity for the first
+index of each class. Add variation inside the intervals and count
+repetitions by their overlap. Exhaustion handles infinite families.
+
+For a simple root $r$ with no other root within $2h$, on
+$|u|\le h$ the negative part of $A(r+u+h)A(r+u-h)$ is
+\[
+ (h^2-u^2)\left[A'(r)^2+u A'(r)A''(r)
+   +O\big(h^2(M_2^2+|A'(r)|M_3)\big)\right],
+\]
+where $M_j=\sup_{|v|\le2h}|A^{(j)}(r+v)|$.
+Expand $A(r+v)/v$ to first order. The odd term integrates to zero.
+For an isolated multiple root the product is $O(h^4 M_2^2)$.
+The doubled intervals have bounded overlap. For each nonisolated
+root take the interval to a consecutive neighbor within $2h$.
+Rolle bounds the squared slope by $4h^2\sup |A''|^2$ there.
+These intervals too have bounded overlap. Finally each cell of
+length $h$ meeting the remaining negative set, enlarged by $3h$
+on each side, contains two roots. Two integrations from a root
+and an intervening zero of $A'$ bound each factor on the contributing
+part by $O(h^2\sup|A''|)$. Consequently
+\[
+ \int[-A(y+h)A(y-h)]_+\,dy
+ =\tfrac43 h^3\sum_r |A'(r)|^2+
+ O\big(h^5(V_2+\sqrt{V_1 V_3})\big).
+\]
+This estimate requires no separation between neighboring roots.
+Undo the two translated square root densities by multiplying by
+$e^{h^2/(2v)}$. Equation~\eqref{eq:sob} bounds the mean slope sum
+by $C_g(1+m)^3 Z(0)$ and the mean error coefficient by
+$C_g(1+m)^5Z(0)$. Also
+$Z(p)/Z(0)=1+O(h^2(1+m)^2)$ by evenness and \eqref{eq:der}.
+Using $\Ls(p)=\log(1+2\E[-W_p]_+/Z(p))$ proves
+\eqref{eq:finite} since $m$ grows at most polynomially in $R$.

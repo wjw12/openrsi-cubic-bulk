@@ -1,0 +1,139 @@
+\section{Strict positivity from local exchange}\label{sec:positive}
+
+We show that $C_\Lambda/n$ is bounded away from zero at fixed
+parameters. Condition on the Brownian bridges. Let $D_i$ denote
+endpoint differentiation by unit ramp, $D_P=\sum_{i\in P}D_i$ and
+$[H]$ integration over the regular endpoint zero surface of $F$
+against the product Gaussian density divided by $|\nabla F|$,
+then averaged over bridges. Slicing in the common ramp direction on
+a set $P$ counts roots with weight $\phi_{g/|P|}(y)/|D_P F|$
+given the residuals, on the part where $D_P F\ne0$.
+This is the ordinary change of variables on regular graph patches,
+since the residual Gaussian is independent of the common coordinate.
+In particular \eqref{eq:coef} gives
+\[
+ C_\Lambda=\frac8{3Z(0)}[|D_\Lambda F|^3].
+\]
+
+\paragraph{A simple four-site zero.}
+On an isolated square $P$ with sites numbered cyclically, impose
+successive projections onto occupied sets
+$13,23,24,34,13$. Between successive projections evolve freely
+for a short time $t$ with $4t<\beta$, leaving the rest of the
+period free. The four matrix elements have product
+$-t^4+O(t^5)$ since the particles exchange. The remaining diagonal
+matrix element is positive. Each projection is a limit of field
+pulses of strength $+b$ on the two occupied sites and $-b$ on
+the others, with a positive scalar normalization. Take finite
+large $b$ and then narrow continuous ramps to get a negative trace.
+Perturb to simple one-body spectrum. Indeed interpolate the paths
+to a constant diagonal drift with separated entries giving disjoint
+Gershgorin intervals for its symmetric generator. The endpoint
+discriminant is analytic along the interpolation and nonzero at
+that end. Thus arbitrarily small perturbations suffice. The
+fugacity polynomial has constant term one and is negative at one,
+so there is a positive simple root.
+
+Consequently on a positive-probability set of residual paths on
+$P$, the isolated trace $A_P(y)$ has opposite signs at the ends
+of a fixed compact interval $I$ of the common ramp coordinate,
+with magnitudes at least $3\eta$, and $|A_P'|\ge3\eta$ throughout.
+Here $\eta>0$ is fixed. This follows by continuity of the gauge
+equation and Brownian support. The paths may be taken uniformly
+bounded on the event for $y\in I$.
+
+\paragraph{A barrier.}
+Let $B$ be the outside nearest neighbors of $P$, $S=P\cup B$,
+$E=\Lambda\setminus S$. Prescribe on $B$ the paths
+$x_i(t)=-Mt/\beta+w_i(t)$ with $\|w_i\|_\infty<1$, where $M$ here
+denotes a positive scalar. This event too has positive probability
+at each fixed $M$. Put $\widetilde F=e^{\sum_{i\in B}x_i(\beta)/2} F$,
+so the barrier occupations in its field exponent are uncentered.
+For $j\notin P$ put
+\[
+ H_j=\widetilde F D_P D_j\widetilde F
+           -D_P\widetilde F D_j\widetilde F .
+\]
+With $F_E$ the isolated exterior trace and $Z_E=\E_E F_E^2$, we have
+uniformly in volume and the specified local paths
+\begin{align}
+ \E_E\|\widetilde F-A_P F_E\|_{C^1(I)}^2&=o_M(1) Z_E,\label{eq:barrier}\\
+ \sum_{j\notin P}\E_E\sup_I|H_j|&=o_M(1) Z_E,\label{eq:barrier2}
+\end{align}
+where $o_M(1)\to0$ as $M\to\infty$.
+
+For \eqref{eq:barrier} expose all components of a single trace
+touching $S$ and keep the full trace on the remaining exterior.
+For \eqref{eq:barrier2} use two traces. Expand $D_P$ as a sum
+over $i\in P$. Swapping the two traces on the component of $i$
+cancels the two terms unless $j$ belongs to it. Thus after exposing
+the union components touching $S$ the sum over $j$ costs at most
+the number of exposed vertices. Keep the full squared trace on
+the rest.
+
+To justify uniform summability, make at most $|S|$ exposures by taking
+the first uncovered local vertex each time. Use $p=1$ trace with
+the exterior $L^2$ norm in \eqref{eq:barrier} and $p=2$ traces with
+the exterior $L^1$ norm in \eqref{eq:barrier2}. A component with
+$m$ hops has at most $(4p)^m$ choices of rooted labeled multiset.
+At fixed times and labels take the supremum in $y$ before the
+exterior norm. Local field factors cost at most $C e^{C m_S}$,
+where $m_S$ counts hops incident on $S$. Integrate against bounded
+residual paths by parts, counting at most two jumps per hop, and
+drop the nonpositive barrier drift. Insertions of the averaged
+occupations are bounded as well.
+
+Each exterior vertex costs at most $\sqrt z$ in one trace.
+Indeed ignore all local occupation constraints, sum over the
+bounded number of initial local bit strings, and allow every
+exterior initial bit. Each bit then follows its predetermined
+flips, so its two possible paths are complements and the squared
+norm of their sum is $z$. Use Cauchy--Schwarz for a pair.
+Compare the remaining mass to $Z_E^{p/2}$ by \eqref{eq:delete},
+paying $(.95z)^{-p/2}$ per exposed exterior vertex.
+Only a bounded number of labeled bonds touch $S$. Their simplex
+factorials absorb $e^{C m_S}$ since $\sup_j e^{Cj}/j!<\infty$.
+Thus up to constants and the linear factor for summing $j$, the
+bound per exposure and hop count is $(4p\beta/.95^{p/2})^m$,
+using $s\le m$ on nonsingletons. Apply Minkowski before squaring
+in the first estimate. This gives a uniform summable tail.
+
+At fixed total order there are only boundedly many rooted local
+patterns. Every term occupying the barrier for total time $\tau>0$
+has the extra factor $e^{-M\tau/\beta}$. The schedules depend only
+on times and discrete patterns. A hop touching the barrier forces
+positive occupancy time almost everywhere on the simplex. Dominated
+convergence therefore gives uniform decay after time integration.
+With the barrier empty throughout, the first trace sums to $A_P F_E$,
+and no component connects $P$ to $j\notin P$ in the second estimate.
+This proves \eqref{eq:barrier}--\eqref{eq:barrier2}.
+
+\paragraph{Counting without overlap.}
+Tilt the exterior law by $F_E^2/Z_E$. By Markov's inequality for
+sufficiently large fixed $M$, with tilted probability at least
+one half,
+\[
+ \|\widetilde F/F_E-A_P\|_{C^1(I)}<\eta,\qquad
+ \sum_{j\notin P}\sup_I|H_j|\le\eta^2 F_E^2 .
+\]
+At the resulting zero, $|D_P\widetilde F|\ge2\eta|F_E|$ and
+$H_j=-D_P\widetilde F D_j\widetilde F$.
+The barrier scalar cancels in derivative ratios there. Hence this
+root belongs to
+\[
+ \mathcal D_P=\left\{|D_P F|>0,\quad
+           \sum_{j\notin P}|D_j F|\le |D_P F|/4\right\}.
+\]
+In the common-ramp slice the contribution
+$\phi_{g/4}(y)|D_\Lambda F|^3/|D_P F|$ is at least a fixed
+positive multiple of $F_E^2$, since $|D_\Lambda F|\ge3|D_P F|/4$.
+After integration over the local events and exterior this gives
+$[\ind_{\mathcal D_P}|D_\Lambda F|^3]\ge c_1 Z_E\ge c_2 Z(0)$.
+The last comparison uses the two-sided one-site mass bound
+following \eqref{eq:delete} on at most $|S|$ sites. For disjoint
+plaquettes $P,P'$ the two dominance sets are disjoint, since each
+would force the other derivative to be at most one quarter as
+large. Tile the torus by $n/4$ disjoint squares. The barriers may
+overlap, but the counted portions of the surface cannot. This
+proves the required positive lower bound and completes the proof
+of Theorem~\ref{thm:bulk}.
