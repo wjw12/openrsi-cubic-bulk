@@ -39,3 +39,7 @@ The optional script checks scalar inequalities using rational arithmetic. PC-902
 - [Positivity](submission/positive.tex) counts disjoint parts of the zero surface. The collar events themselves can overlap.
 
 The bibliography in the [source](submission/main.tex) identifies the crossing criterion, representation dependence, expansion and exchange methods. See [work log](log.md) for checks and limitations.
+
+## License
+
+The author’s original code, text, data and agent trajectories in this revision are licensed under [MIT + No Capture v1.1 (MITNC-1.1)](LICENSE). Third-party materials retain their own terms. Earlier grants and Physics Commons submission terms remain unchanged.
